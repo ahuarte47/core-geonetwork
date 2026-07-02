@@ -468,6 +468,8 @@ public final class Xml {
             transFact.setAttribute(FeatureKeys.PRE_EVALUATE_DOC_FUNCTION, true);
             transFact.setAttribute(FeatureKeys.RECOVERY_POLICY, Configuration.RECOVER_SILENTLY);
             transFact.setAttribute(FeatureKeys.TREE_MODEL, SAXON_TREE_MODEL);
+            transFact.setAttribute(FeatureKeys.ALLOW_EXTERNAL_FUNCTIONS, false);
+
             // Add the following to get timing info on xslt transformations
             //transFact.setAttribute(FeatureKeys.TIMING,true);
         } catch (IllegalArgumentException e) {
@@ -518,6 +520,7 @@ public final class Xml {
                 transFact.setAttribute(FeatureKeys.PRE_EVALUATE_DOC_FUNCTION, false);
                 transFact.setAttribute(FeatureKeys.RECOVERY_POLICY, Configuration.RECOVER_SILENTLY);
                 transFact.setAttribute(FeatureKeys.TREE_MODEL, SAXON_TREE_MODEL);
+                transFact.setAttribute(FeatureKeys.ALLOW_EXTERNAL_FUNCTIONS, false);
 
                 // Add the following to get timing info on xslt transformations
                 //transFact.setAttribute(FeatureKeys.TIMING,true);

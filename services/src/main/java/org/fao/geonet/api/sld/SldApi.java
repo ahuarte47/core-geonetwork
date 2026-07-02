@@ -35,17 +35,16 @@ import org.json.JSONObject;
 import org.geotools.api.filter.Filter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 
-@RequestMapping(value = {
-    "/{portal}/api/tools/ogc"
-})
-@Tag(name = API_CLASS_TOOLS_TAG,
-    description = API_CLASS_TOOLS_OPS)
+@RequestMapping(value = {"/{portal}/api/tools/ogc"})
+@Tag(name = API_CLASS_TOOLS_TAG, description = API_CLASS_TOOLS_OPS)
 @Controller("tools")
+@PreAuthorize("hasAuthority('UserAdmin')")
 public class SldApi {
 
     public static final String LOGGER = Geonet.GEONETWORK + ".api.sld";
